@@ -1,0 +1,13 @@
+name: claude-statusline
+version: 0.1.0
+
+authors:
+  - Lasse Brandt Thomsen <lasse@bitmand.dk>
+
+targets:
+  claude-statusline:
+    main: src/claude-statusline.cr
+
+crystal: '>= 1.21.0'
+
+license: MIT
