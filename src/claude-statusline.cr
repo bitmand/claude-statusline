@@ -11,8 +11,8 @@ module Claude::Statusline
   RESET  = "\e[0m"
 
   BAR_WIDTH    = 10
-  FILLED_BLOCK = "▓"
-  EMPTY_BLOCK  = "░"
+  FILLED_BLOCK = "▰"
+  EMPTY_BLOCK  = "▱"
 
   SEPARATOR = " #{DIM}|#{RESET} "
 
@@ -53,7 +53,12 @@ module Claude::Statusline
     filled = (pct * BAR_WIDTH // 100).clamp(0, BAR_WIDTH)
     empty = BAR_WIDTH - filled
 
-    "#{color}#{FILLED_BLOCK * filled}#{EMPTY_BLOCK * empty}#{RESET} #{pct}%"
+    bar = String.build do |io|
+      io << color << FILLED_BLOCK * filled << RESET if filled > 0
+      io << DIM << EMPTY_BLOCK * empty << RESET if empty > 0
+    end
+
+    "#{bar} #{pct}%"
   end
 
   # Malformed input degrades to an empty payload rather than failing the hook.

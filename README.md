@@ -5,10 +5,11 @@ subshells. Reads the status hook payload on stdin and prints the model, reasonin
 and context / 5h / 7d usage as colored progress bars.
 
 ```
-Opus 5 | effort: high | ctx: ▓▓▓▓░░░░░░ 45% | 5h: ▓▓▓▓▓▓▓░░░ 72% | 7d: ▓▓▓▓▓▓▓▓▓░ 95%
+Opus 5 | effort: high | ctx: ▰▰▰▰▱▱▱▱▱▱ 45% | 5h: ▰▰▰▰▰▰▰▱▱▱ 72% | 7d: ▰▰▰▰▰▰▰▰▰▱ 95%
 ```
 
-Bars are green below 70%, yellow from 70%, red from 90%.
+The filled segments are green below 70%, yellow from 70%, red from 90%; the remaining
+track is dim.
 
 ## Installation
 
@@ -57,8 +58,8 @@ crystal tool format   # format
 ```
 
 `src/claude-statusline.cr` holds the rendering logic; `src/main.cr` is the stdin/stdout
-wrapper. `statusline-command.sh` is the original bash implementation, kept as a reference —
-the specs and the two are byte-for-byte equivalent.
+wrapper. `statusline-command.sh` is the original bash implementation, kept as a reference.
+The two agree on layout, thresholds and rounding; only the bar glyphs differ.
 
 ## Contributing
 
