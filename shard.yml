@@ -6,7 +6,7 @@ authors:
 
 targets:
   claude-statusline:
-    main: src/claude-statusline.cr
+    main: src/main.cr
 
 crystal: '>= 1.21.0'
 

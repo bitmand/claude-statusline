@@ -1,18 +1,64 @@
 # claude-statusline
 
-TODO: Write a description here
+A [Claude Code](https://claude.com/claude-code) statusline in pure Crystal — no `jq`, no
+subshells. Reads the status hook payload on stdin and prints the model, reasoning effort,
+and context / 5h / 7d usage as colored progress bars.
+
+```
+Opus 5 | effort: high | ctx: ▓▓▓▓░░░░░░ 45% | 5h: ▓▓▓▓▓▓▓░░░ 72% | 7d: ▓▓▓▓▓▓▓▓▓░ 95%
+```
+
+Bars are green below 70%, yellow from 70%, red from 90%.
 
 ## Installation
 
-TODO: Write installation instructions here
+Build the release binary:
+
+```sh
+shards build --release
+```
+
+Then point Claude Code at it in `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "/absolute/path/to/claude-statusline/bin/claude-statusline"
+  }
+}
+```
+
+Or copy the binary somewhere stable first:
+
+```sh
+cp bin/claude-statusline ~/.claude/claude-statusline
+```
+
+and use `"command": "~/.claude/claude-statusline"`.
 
 ## Usage
 
-TODO: Write usage instructions here
+The binary reads the JSON payload on stdin and writes one line to stdout:
+
+```sh
+echo '{"model":{"display_name":"Opus 5"},"context_window":{"used_percentage":45}}' \
+  | ./bin/claude-statusline
+```
+
+Every field is optional — missing or `null` values simply omit their section, and an
+unparseable payload degrades to `unknown` rather than failing the hook.
 
 ## Development
 
-TODO: Write development instructions here
+```sh
+crystal spec          # run the tests
+crystal tool format   # format
+```
+
+`src/claude-statusline.cr` holds the rendering logic; `src/main.cr` is the stdin/stdout
+wrapper. `statusline-command.sh` is the original bash implementation, kept as a reference —
+the specs and the two are byte-for-byte equivalent.
 
 ## Contributing
 
