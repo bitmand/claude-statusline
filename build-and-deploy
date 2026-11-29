@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-shards build --release
-cp bin/claude-statusline ~/.claude/claude-statusline
-
-echo "in ~/.claude/settings.json:"
-echo '"statusLine": { "type": "command", "command": "~/.claude/claude-statusline" }'
-
