@@ -2,7 +2,8 @@ require "json"
 
 # Claude Code statusline: model, effort, context/5h/7d usage as progress bars.
 module Claude::Statusline
-  VERSION = "0.1.0"
+  # Pulled from `version` in shard.yml at compile time.
+  VERSION = {{ read_file("#{__DIR__}/../shard.yml").lines.select { |line| line.starts_with?("version:") }.first.split(":")[1].strip }}
 
   DIM    = "\e[2m"
   GREEN  = "\e[32m"

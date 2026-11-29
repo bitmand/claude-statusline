@@ -28,6 +28,40 @@ Point Claude Code at it in `~/.claude/settings.json`:
 }
 ```
 
+## Linux Installation
+
+Download binary from [releases](https://github.com/bitmand/claude-statusline/releases) - 
+`x86_64` and `arm64` available and no runtime dependencies:
+
+```sh
+VERSION=0.2.0
+TARGET=linux-$(uname -m | sed 's/aarch64/arm64/')
+BASE=https://github.com/bitmand/claude-statusline/releases/download/v$VERSION
+
+curl -fsSLO "$BASE/claude-statusline-v$VERSION-$TARGET.tar.gz"
+curl -fsSLO "$BASE/SHA256SUMS.txt"
+```
+
+Verify the checksum, and only unpack if it prints `OK`:
+
+```sh
+sha256sum --ignore-missing -c SHA256SUMS.txt
+
+tar -xzf "claude-statusline-v$VERSION-$TARGET.tar.gz"
+sudo install -m 755 "claude-statusline-v$VERSION-$TARGET/claude-statusline" /usr/local/bin/
+```
+
+Point Claude Code at it in `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "/usr/local/bin/claude-statusline"
+  }
+}
+```
+
 ## Build
 
 With [Crystal](https://crystal-lang.org) installed, build the binary:
