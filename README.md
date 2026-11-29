@@ -30,25 +30,18 @@ Point Claude Code at it in `~/.claude/settings.json`:
 
 ## Linux Installation
 
-Download binary from [releases](https://github.com/bitmand/claude-statusline/releases) - 
+Download a binary from [releases](https://github.com/bitmand/claude-statusline/releases) -
 `x86_64` and `arm64` available and no runtime dependencies:
 
 ```sh
-VERSION=0.2.0
-TARGET=linux-$(uname -m | sed 's/aarch64/arm64/')
-BASE=https://github.com/bitmand/claude-statusline/releases/download/v$VERSION
+# pick the tarball for your arch, and grab the checksums alongside it
+curl -fsSLO https://github.com/bitmand/claude-statusline/releases/download/v1.2.3/claude-statusline-v1.2.3-linux-x86_64.tar.gz
+curl -fsSLO https://github.com/bitmand/claude-statusline/releases/download/v1.2.3/SHA256SUMS.txt
 
-curl -fsSLO "$BASE/claude-statusline-v$VERSION-$TARGET.tar.gz"
-curl -fsSLO "$BASE/SHA256SUMS.txt"
-```
-
-Verify the checksum, and only unpack if it prints `OK`:
-
-```sh
 sha256sum --ignore-missing -c SHA256SUMS.txt
 
-tar -xzf "claude-statusline-v$VERSION-$TARGET.tar.gz"
-sudo install -m 755 "claude-statusline-v$VERSION-$TARGET/claude-statusline" /usr/local/bin/
+tar -xzf claude-statusline-v1.2.3-linux-x86_64.tar.gz
+sudo install -m 755 claude-statusline-v1.2.3-linux-x86_64/claude-statusline /usr/local/bin/
 ```
 
 Point Claude Code at it in `~/.claude/settings.json`:
@@ -92,6 +85,12 @@ echo '{"model":{"display_name":"Opus 5"},"context_window":{"used_percentage":45}
 
 Every field is optional — missing or `null` values simply omit their section, and an
 unparseable payload degrades to `unknown` rather than failing the hook.
+
+`--version` (or `-v`) prints the version and exits without reading stdin:
+
+```sh
+claude-statusline --version
+```
 
 ## Development
 

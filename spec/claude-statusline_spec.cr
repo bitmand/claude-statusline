@@ -3,6 +3,16 @@ require "./spec_helper"
 include Claude::Statusline
 
 describe Claude::Statusline do
+  describe "VERSION" do
+    it "is pulled from shard.yml at compile time" do
+      shard_version = File.read_lines("#{__DIR__}/../shard.yml")
+        .find! { |line| line.starts_with?("version:") }
+        .split(":")[1].strip
+
+      Claude::Statusline::VERSION.should eq(shard_version)
+    end
+  end
+
   describe ".bar" do
     it "colors green below 70%" do
       Claude::Statusline.bar(30.0).should eq("#{GREEN}▰▰▰#{RESET}#{DIM}▱▱▱▱▱▱▱#{RESET} 30%")
