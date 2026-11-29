@@ -1,19 +1,36 @@
-# claude-statusline
+# Claude Code Statusline
 
-A [Claude Code](https://claude.com/claude-code) statusline in pure Crystal — no `jq`, no
-subshells. Reads the status hook payload on stdin and prints the model, reasoning effort,
-and context / 5h / 7d usage as colored progress bars.
+A [Claude Code](https://claude.com/claude-code) statusline in pure Crystal - no `jq`,
+no subshells, no dependencies. Reads the status hook payload on stdin and prints:
 
 ```
 Opus 5 | effort: high | ctx: ▰▰▰▰▱▱▱▱▱▱ 45% | 5h: ▰▰▰▰▰▰▰▱▱▱ 72% | 7d: ▰▰▰▰▰▰▰▰▰▱ 95%
 ```
 
+The model and reasoning effort - context, 5h- and 7d usage as colored progress bars.
 The filled segments are green below 70%, yellow from 70%, red from 90%; the remaining
 track is dim.
 
-## Installation
+## MacOS Installation
 
-Build the release binary:
+```sh
+brew install bitmand/tap/claude-statusline
+```
+
+Point Claude Code at it in `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "/opt/homebrew/bin/claude-statusline"
+  }
+}
+```
+
+## Build
+
+With [Crystal](https://crystal-lang.org) installed, build the binary:
 
 ```sh
 shards build --release
@@ -29,14 +46,6 @@ Then point Claude Code at it in `~/.claude/settings.json`:
   }
 }
 ```
-
-Or copy the binary somewhere stable first:
-
-```sh
-cp bin/claude-statusline ~/.claude/claude-statusline
-```
-
-and use `"command": "~/.claude/claude-statusline"`.
 
 ## Usage
 
@@ -57,13 +66,9 @@ crystal spec          # run the tests
 crystal tool format   # format
 ```
 
-`src/claude-statusline.cr` holds the rendering logic; `src/main.cr` is the stdin/stdout
-wrapper. `statusline-command.sh` is the original bash implementation, kept as a reference.
-The two agree on layout, thresholds and rounding; only the bar glyphs differ.
-
 ## Contributing
 
-1. Fork it (<https://github.com/your-github-user/claude-statusline/fork>)
+1. Fork it (<https://github.com/bitmand/claude-statusline/fork>)
 2. Create your feature branch (`git checkout -b my-new-feature`)
 3. Commit your changes (`git commit -am 'Add some feature'`)
 4. Push to the branch (`git push origin my-new-feature`)
@@ -71,4 +76,4 @@ The two agree on layout, thresholds and rounding; only the bar glyphs differ.
 
 ## Contributors
 
-- [Lasse Brandt Thomsen](https://github.com/your-github-user) - creator and maintainer
+- [Lasse Brandt Thomsen](https://github.com/bitmand) - creator and maintainer
