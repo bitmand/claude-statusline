@@ -30,7 +30,13 @@ Point Claude Code at it in `~/.claude/settings.json`:
 
 ## Linux Installation
 
-Download a binary from [releases](https://github.com/bitmand/claude-statusline/releases) -
+With [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux):
+
+```sh
+brew install bitmand/tap/claude-statusline
+```
+
+Or download a binary from [releases](https://github.com/bitmand/claude-statusline/releases) -
 `x86_64` and `arm64` available and no runtime dependencies:
 
 ```sh
@@ -44,7 +50,8 @@ tar -xzf claude-statusline-v1.2.3-linux-x86_64.tar.gz
 sudo install -m 755 claude-statusline-v1.2.3-linux-x86_64/claude-statusline /usr/local/bin/
 ```
 
-Point Claude Code at it in `~/.claude/settings.json`:
+Point Claude Code at it in `~/.claude/settings.json` - Homebrew installs it to
+`/home/linuxbrew/.linuxbrew/bin/claude-statusline`:
 
 ```json
 {
